@@ -12,6 +12,7 @@ in
 
   virtualisation.oci-containers.containers."pihole" = {
     image = "docker.io/pihole/pihole:latest";
+    pull = "always";
 
     # Red host: Pi-hole hace bind directamente en las interfaces de mimir, sin
     # bridge de podman de por medio. Así puede hablar con dnscrypt-proxy por
