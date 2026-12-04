@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Qué es esto
 
-Un flake de Nix (nixpkgs `nixos-26.05`, home-manager `release-26.05`) que gestiona seis máquinas:
+Un flake de Nix (nixpkgs `nixos-26.11`, home-manager `release-26.11`) que gestiona seis máquinas:
 
 - **pulsar** — sistema NixOS completo (aarch64-linux) con home-manager integrado como módulo de NixOS (usuario `dave`). Usa disko para el particionado de disco.
 - **mimir** — sistema NixOS completo (aarch64-linux), un appliance de red/DNS sin interfaz gráfica (usuario `nixos`). Sus servicios (Pi-hole, túnel de cloudflared, dnscrypt-proxy, msmtp) corren como contenedores OCI de Podman definidos en `hosts/mimir/services/`. Usa agenix. A diferencia de pulsar **no usa disko**: la microSD se graba con la imagen oficial `nixos-image-sd-card-*-aarch64-linux.img` y `hosts/mimir/hardware-configuration.nix` monta por etiqueta el layout que deja esa imagen (`NIXOS_SD` en `/`, `FIRMWARE` en `/boot/firmware`), porque disko formatearía la partición de firmware y dejaría la Pi sin arrancar.
@@ -24,10 +24,10 @@ sudo nixos-rebuild switch --flake ~/nix-config#pulsar
 sudo nixos-rebuild switch --flake ~/nix-config#mimir
 
 # Aplicar — hosts de home-manager standalone
-nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/nix-config#dave@ares
-nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/nix-config#dave@hades
-nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/nix-config#vrubert@haddock
-nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/nix-config#nixos@calipso-win   # desde la shell de WSL2
+nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/nix-config#dave@ares
+nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/nix-config#dave@hades
+nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/nix-config#vrubert@haddock
+nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/nix-config#nixos@calipso-win   # desde la shell de WSL2
 
 # Editar un secreto de agenix (ejecutar desde secrets/; las claves se declaran en secrets/secrets.nix)
 nix run github:ryantm/agenix -- -e <nombre>.age

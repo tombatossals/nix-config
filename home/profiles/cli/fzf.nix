@@ -5,7 +5,7 @@
     enable = true;
     enableZshIntegration = true;
     defaultCommand = "fd --type f --strip-cwd-prefix";
-    fileWidgetCommand = "fd --type f --strip-cwd-prefix";
-    changeDirWidgetCommand = "fd --type d --strip-cwd-prefix";
+    fileWidget.command = "fd --type f --strip-cwd-prefix";
+    changeDirWidget.command = "fd --type d --strip-cwd-prefix";
   };
 }

@@ -2,7 +2,7 @@
   description = "NixOS configurations";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     lazyvim-nix = {
       url = "github:pfassina/lazyvim-nix";
@@ -20,7 +20,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -77,7 +77,7 @@
 
         extraSpecialArgs = { 
           inherit inputs self;
-          rebuildCommand = "nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/nix-config#dave@ares";
+          rebuildCommand = "nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/nix-config#dave@ares";
         };
 
         modules = [
@@ -99,7 +99,7 @@
 
         extraSpecialArgs = {
           inherit inputs self;
-          rebuildCommand = "nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/nix-config#vrubert@haddock";
+          rebuildCommand = "nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/nix-config#vrubert@haddock";
         };
 
         modules = [
@@ -114,7 +114,7 @@
 
         extraSpecialArgs = {
           inherit inputs self;
-          rebuildCommand = "nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/nix-config#dave@hades";
+          rebuildCommand = "nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/nix-config#dave@hades";
         };
 
         modules = [
@@ -133,7 +133,7 @@
 
         extraSpecialArgs = {
           inherit inputs self;
-          rebuildCommand = "nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/nix-config#nixos@calipso-win";
+          rebuildCommand = "nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/nix-config#nixos@calipso-win";
         };
 
         modules = [

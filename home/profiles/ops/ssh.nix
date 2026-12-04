@@ -24,7 +24,7 @@ let
     _: ip:
     mikrotik
     // { HostName = ip; }
-    // lib.optionalAttrs pkgs.stdenv.isDarwin { ProxyJump = "mimir"; }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin { ProxyJump = "mimir"; }
   ) mikrotikHosts;
 in
 {
