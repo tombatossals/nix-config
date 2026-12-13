@@ -13,7 +13,7 @@ Mejoras detectadas en la revisión de arquitectura y paquetes, pendientes de apl
 
 - [ ] **Eliminar el cherry-picking de mimir** — mover `users.nix`, `autologin.nix` y `boot.nix` de `modules/system/` a `hosts/pulsar/` (son datos de máquina, no módulos genéricos). Así mimir puede importar `modules/system` entero y desaparece la lista frágil de 9 imports en `hosts/mimir/default.nix`.
 - [ ] **Helper `mkHome` en `flake.nix`** — las tres `homeConfigurations` repiten la misma estructura y el `rebuildCommand` codifica a mano el nombre que ya está en la clave. Una función de ~10 líneas lo deduplica.
-- [ ] **`system.autoUpgrade` no sigue el flake** — está habilitado sin `flake = ...`, así que intenta actualizar vía channels. Apuntarlo al flake.
+- [x] **`system.autoUpgrade` no sigue el flake** — está habilitado sin `flake = ...`, así que intenta actualizar vía channels. Apuntarlo al flake. *(Hecho: `github:tombatossals/nix-config`; fallaba cada noche en mimir desde al menos 2026-08-29.)*
 - [ ] **`delta.nix` huérfano** — no está importado en `cli/default.nix` ni conectado a git. Cablearlo (`programs.git.delta.enable`) o borrarlo.
 - [ ] **Duplicados en `cli/packages.nix`** — bat, eza, fzf, tmux, yazi y zoxide ya se instalan vía `programs.*.enable`; quitarlos de `home.packages`.
 - [ ] **Perfil `gui` inconsistente** (está comentado, pero antes de reactivarlo): dos lanzadores (fuzzel y walker), dos demonios de notificaciones (mako y swaync), `hyprland.nix` vacío, y el `loginExtra` de zsh ejecuta `start-hyprland`, que ningún paquete define. Decidir y limpiar.
