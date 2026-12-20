@@ -15,6 +15,7 @@
     fd
     ffmpeg
     file
+    flac
     fzf
     glow
     gnupg
