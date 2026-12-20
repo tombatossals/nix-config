@@ -1,6 +1,13 @@
 { config, host, lib, ... }:
 let
   mikrotiks = import ./mikrotik-hosts.nix;
+
+  # Otros registros locales (nombre completo -> IP), que no son MikroTik.
+  hostsLocales = {
+    # El reloj Divoom habla con este dominio; se redirige al servidor de casa
+    # (hades) en lugar de a la nube del fabricante.
+    "app.divoom-gz.com" = "192.168.4.10";
+  };
 in
 {
   # Directorio persistente de configuración de Pi-hole.
@@ -23,10 +30,11 @@ in
       FTLCONF_dns_upstreams = "127.0.0.1#5053";
       FTLCONF_webserver_port = "8888";
       FTLCONF_LOCAL_IPV4 = "192.168.4.25";
-      # Registros locales <nombre>.mgmt.lan de los MikroTik. Al venir del
-      # entorno quedan de solo lectura en el panel: se cambian aquí.
+      # Registros locales: <nombre>.mgmt.lan de los MikroTik más hostsLocales.
+      # Al venir del entorno quedan de solo lectura en el panel: se cambian aquí.
       FTLCONF_dns_hosts = lib.concatStringsSep ";"
-        (lib.mapAttrsToList (nombre: ip: "${ip} ${nombre}.mgmt.lan") mikrotiks);
+        (lib.mapAttrsToList (nombre: ip: "${ip} ${nombre}.mgmt.lan") mikrotiks
+          ++ lib.mapAttrsToList (nombre: ip: "${ip} ${nombre}") hostsLocales);
     };
     # FTLCONF_webserver_api_password llega desde el secreto agenix.
     environmentFiles = [ config.age.secrets."pihole-password".path ];
