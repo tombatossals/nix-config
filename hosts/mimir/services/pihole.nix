@@ -3,11 +3,11 @@ let
   mikrotiks = import ./mikrotik-hosts.nix;
 
   # Otros registros locales (nombre completo -> IP), que no son MikroTik.
-  hostsLocales = {
-    # El reloj Divoom habla con este dominio; se redirige al servidor de casa
-    # (hades) en lugar de a la nube del fabricante.
-    "app.divoom-gz.com" = "192.168.4.10";
-  };
+  # Los dominios de Divoom se redirigen al servidor de casa (hades) en lugar
+  # de a la nube del fabricante.
+  hostsLocales = lib.genAttrs
+    (map (sub: "${sub}.divoom-gz.com") [ "app" "appin" "appusa" "f" "fin" ])
+    (_: "192.168.4.10");
 in
 {
   # Directorio persistente de configuración de Pi-hole.
