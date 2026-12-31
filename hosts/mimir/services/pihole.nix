@@ -3,11 +3,15 @@ let
   mikrotiks = import ./mikrotik-hosts.nix;
 
   # Otros registros locales (nombre completo -> IP), que no son MikroTik.
-  # Los dominios de Divoom se redirigen al servidor de casa (hades) en lugar
-  # de a la nube del fabricante.
-  hostsLocales = lib.genAttrs
-    (map (sub: "${sub}.divoom-gz.com") [ "app" "appin" "appusa" "f" "fin" ])
-    (_: "192.168.4.10");
+  hostsLocales = {
+    # Desactivado de momento: los dominios de Divoom se redirigían al servidor
+    # de casa (hades) para actualizar el Pixoo64 con awtrix-ota. Para volver a
+    # usarlo, sustituir este bloque por:
+    #
+    #   hostsLocales = lib.genAttrs
+    #     (map (sub: "${sub}.divoom-gz.com") [ "app" "appin" "appusa" "f" "fin" ])
+    #     (_: "192.168.4.10");
+  };
 in
 {
   # Directorio persistente de configuración de Pi-hole.
