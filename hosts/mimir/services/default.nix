@@ -6,6 +6,7 @@
     ./dnscrypt-proxy.nix
     ./pihole.nix
     ./msmtp.nix
+    ./rex.nix
   ];
 
   # Pi-hole es el único servicio que corre como contenedor; dnscrypt-proxy,
